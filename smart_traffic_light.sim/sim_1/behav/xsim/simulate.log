@@ -1,0 +1,30 @@
+Time resolution is 1 ps
+
+--- TEST 1: Reset ---
+  t=30000  main=GREEN   side=RED   
+  PASS: reset state correct
+
+--- TEST 2: No car — main road holds green ---
+  t=230000  main=GREEN   side=RED   
+  PASS: main road stayed green with no side-road car
+
+--- TEST 3: Car leaves early (no phase change expected) ---
+  t=300000  main=GREEN   side=RED   
+  PASS: lights held — car left before minimum wait
+
+--- TEST 4: Full phase cycle ---
+  [side car detected — waiting for main->YELLOW]
+  t=360000  main=YELLOW  side=RED   
+  PASS: main road now YELLOW
+  [waiting for side->GREEN]
+  t=420000  main=RED     side=GREEN 
+  PASS: side road now GREEN
+  [side green active — waiting for long timer...]
+  t=560000  main=RED     side=YELLOW
+  PASS: side road now YELLOW (long timer expired)
+  [waiting for main->GREEN]
+  t=620000  main=GREEN   side=RED   
+  PASS: main road GREEN again — full cycle complete
+
+--- TEST 5: Car persists across full cycle ---
+  [car stays — running full cycle again]
